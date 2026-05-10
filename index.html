@@ -32,6 +32,24 @@
       font-family: var(--sans);
       line-height: 1.6;
       overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* Add interactive elements */
+    .btn, .project-card, .skill-group, .contact-link {
+      cursor: pointer;
+    }
+
+    /* Simple mouse follow effect */
+    .cursor-dot {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transition: transform 0.1s ease;
+      mix-blend-mode: exclusion;
     }
 
     /* ─── NOISE OVERLAY ──────────────────────────────── */
@@ -1310,7 +1328,19 @@
   </footer>
 
   <!-- ── SCRIPTS ────────────────────────────────────── -->
+  <div class="cursor-dot" id="cursorDot"></div>
   <script>
+    // --- Custom Cursor ---
+    const dot = document.getElementById('cursorDot');
+    window.addEventListener('mousemove', e => {
+      dot.style.left = e.clientX + 'px';
+      dot.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .project-card, .btn').forEach(el => {
+      el.addEventListener('mouseenter', () => dot.style.transform = 'scale(3)');
+      el.addEventListener('mouseleave', () => dot.style.transform = 'scale(1)');
+    });
+
     // --- Typewriter ---
     const titles = [
       'Data Science Enthusiast',
